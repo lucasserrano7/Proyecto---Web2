@@ -35,8 +35,13 @@ newComentarios.post("/new", async (req, res) => {
         .json({ message: "Los comentarios están cerrados para esta imagen" });
     }
 
+    const limpio = String(texto).trim();
+    if (!limpio || limpio.length > 255) {
+      return res.status(400).json({ message: "El comentario no puede estar vacío y debe tener menos de 255 caracteres" });
+    }
+
     const nuevoComentario = await Comentarios.create({
-      texto,
+      texto: limpio,
       fecha: new Date(),
       ImagenId,
       UsuarioId: req.session.usuario.id,
@@ -68,7 +73,7 @@ newComentarios.post("/new", async (req, res) => {
     console.error("Error al crear el comentario:", error);
     res
       .status(500)
-      .json({ message: "Error al crear el comentario", error: error.message });
+      .json({ message: "Error al crear el comentario" });
   }
 });
 

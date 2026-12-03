@@ -14,9 +14,11 @@ const perfil = express.Router();
 
 perfil.get("/user/:id", async (req, res) => {
   try {
+    
     const { id } = req.params;
     const usuarioSesion = req.session.usuario || null;
     const idUsuario = usuarioSesion ? usuarioSesion.id : null;
+    if (!/^\d+$/.test(req.params.id)) return res.status(404).send("No encontrado");
 
     const perfilUsuario = await Usuario.findByPk(id);
     if (!perfilUsuario) {
@@ -96,7 +98,8 @@ perfil.get("/user/:id", async (req, res) => {
                 cantidadValoraciones: imgInstancia.Valoracions
                   ? imgInstancia.Valoracions.length
                   : 0,
-                comentarios: imgInstancia.comentarios || [],
+                comentarios: imgInstancia.comentarios || imgInstancia.Comentarios || [],
+                comentariosAbiertos: imgInstancia.comments_allowed,
                 votoUsuario,
               };
             }),

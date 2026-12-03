@@ -29,18 +29,22 @@ export const buscador = async (req, res) => {
     };
 
     if (autor.trim()) {
-  condicionesPublicacion["$Usuario.username$"] = {
-    [Op.iLike]: `%${autor.trim()}%`,
-  };
-}
+      condicionesPublicacion["$Usuario.username$"] = {
+        [Op.iLike]: `%${autor.trim()}%`,
+      };
+    }
 
+const fechaOk = (s) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
 const rangoFechas = {};
-if (desde) rangoFechas[Op.gte] = new Date(`${desde}T00:00:00`);
-if (hasta) rangoFechas[Op.lte] = new Date(`${hasta}T23:59:59.999`);
-if (desde || hasta) condicionesPublicacion.createdAt = rangoFechas;
+if (fechaOk(desde)) rangoFechas[Op.gte] = new Date(`${desde}T00:00:00`);
+if (fechaOk(hasta)) rangoFechas[Op.lte] = new Date(`${hasta}T23:59:59.999`);
+if (fechaOk(desde) || fechaOk(hasta)) condicionesPublicacion.createdAt = rangoFechas;
 
-if (usuarioSesion && licencia === "con") condicionesPublicacion.tieneCopy = true;
-if (usuarioSesion && licencia === "sin") condicionesPublicacion.tieneCopy = false;
+    if (usuarioSesion && licencia === "con")
+      condicionesPublicacion.tieneCopy = true;
+    if (usuarioSesion && licencia === "sin")
+      condicionesPublicacion.tieneCopy = false;
 
     const includeEtiquetas = {
       model: Etiquetas,
@@ -121,7 +125,8 @@ if (usuarioSesion && licencia === "sin") condicionesPublicacion.tieneCopy = fals
                 cantidadValoraciones: imgDB.Valoracions
                   ? imgDB.Valoracions.length
                   : 0,
-                comentarios: imgDB.comentarios || [],
+                comentarios: imgDB.comentarios || imgDB.Comentarios || [],
+                comentariosAbiertos: imgDB.comments_allowed,
                 votoUsuario,
               };
             }),
@@ -138,36 +143,43 @@ if (usuarioSesion && licencia === "sin") condicionesPublicacion.tieneCopy = fals
 
     let resultado = publis;
 
-const promMin = parseFloat(minPromedio);
-if (!Number.isNaN(promMin)) {
-  resultado = resultado.filter((p) =>
-    p.imagenes.some((i) => parseFloat(i.promedio || 0) >= promMin),
-  );
-}
+    const promMin = parseFloat(minPromedio);
+    if (!Number.isNaN(promMin)) {
+      resultado = resultado.filter((p) =>
+        p.imagenes.some((i) => parseFloat(i.promedio || 0) >= promMin),
+      );
+    }
 
-const votosMin = parseInt(minVotos, 10);
-if (!Number.isNaN(votosMin)) {
-  resultado = resultado.filter(
-    (p) => p.imagenes.reduce((a, i) => a + i.cantidadValoraciones, 0) >= votosMin,
-  );
-}
+    const votosMin = parseInt(minVotos, 10);
+    if (!Number.isNaN(votosMin)) {
+      resultado = resultado.filter(
+        (p) =>
+          p.imagenes.reduce((a, i) => a + i.cantidadValoraciones, 0) >=
+          votosMin,
+      );
+    }
 
-const votosDe = (p) => p.imagenes.reduce((a, i) => a + i.cantidadValoraciones, 0);
-const mejorPromedio = (p) =>
-  Math.max(0, ...p.imagenes.map((i) => parseFloat(i.promedio || 0)));
+    const votosDe = (p) =>
+      p.imagenes.reduce((a, i) => a + i.cantidadValoraciones, 0);
+    const mejorPromedio = (p) =>
+      Math.max(0, ...p.imagenes.map((i) => parseFloat(i.promedio || 0)));
 
-if (orden === "valoradas") {
-  resultado = [...resultado].sort((a, b) => mejorPromedio(b) - mejorPromedio(a));
-} else if (orden === "votadas") {
-  resultado = [...resultado].sort((a, b) => votosDe(b) - votosDe(a));
-}
-
+    if (orden === "valoradas") {
+      resultado = [...resultado].sort(
+        (a, b) => mejorPromedio(b) - mejorPromedio(a),
+      );
+    } else if (orden === "votadas") {
+      resultado = [...resultado].sort((a, b) => votosDe(b) - votosDe(a));
+    }
 
     return res.render("explorar", {
       usuario: usuarioSesion,
       publicaciones: resultado,
       modoSeleccionado: modo,
       palabraBuscada: keyword ? keyword.trim() : "",
+      filtros: {
+        autor, desde, hasta, licencia, minPromedio, minVotos, orden,
+      },
     });
   } catch (error) {
     console.error("Error en el motor de busqueda:", error);

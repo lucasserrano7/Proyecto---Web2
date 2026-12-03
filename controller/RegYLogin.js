@@ -56,8 +56,18 @@ RegYLogin.get("/registro", (req, res) => {
 // recibir registro
 RegYLogin.post("/registro", async (req, res) => {
   try {
-    const { usuario, contrasenia } = req.body;
+    const { usuario, contrasenia } = req.body
+
     const email = String(req.body.email || "").trim().toLowerCase();
+    if (usuario.trim().length < 3 || usuario.trim().length > 30) {
+      return res.status(400).json({ success: false, error: "El nombre de usuario debe tener entre 3 y 30 caracteres" });
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ success: false, error: "El email no es válido" });
+    }
+    if(typeof contrasenia !== "string" || contrasenia.length < 8) {
+      return res.status(400).json({ success: false, error: "La contraseña debe tener al menos de 8 caracteres" });
+    }
     const ofertas = req.body.ofertas === "on";
     const claveEncriptada = await bcrypt.hash(contrasenia, 10);
     const creado = await Usuario.crearUsuario(
@@ -72,7 +82,7 @@ RegYLogin.post("/registro", async (req, res) => {
       res.status(400).json({success: false, error:  "Usuario o Email ya en uso" })
     }
   } catch (error) {
-    res.status(500).send("Error interno del servidor");
+    res.status(500).json({ success: false, error: "Error interno del servidor" });
   }
 });
 

@@ -86,11 +86,7 @@ app.get("/", (req, res) => {
     res.render("bienvenida");
   }
 });
-// En cualquier ruta o controlador
-app.get("/test", (req, res) => {
-  console.log("DB_SSL:", process.env.DB_SSL);
-  res.json({ db_ssl: process.env.DB_SSL });
-});
+
 
 //
 app.use("/colecciones", coleccionRt);

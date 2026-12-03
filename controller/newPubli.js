@@ -103,7 +103,6 @@ function armarPubli(instancia, idUsuario) {
       comentarios: imgInstancia.Comentarios || imgInstancia.comentarios || [],
       votoUsuario: votoUsuario,
       comentariosAbiertos: imgInstancia.comments_allowed,
-      
     };
   });
 
@@ -208,6 +207,7 @@ newPubli.post("/p", async (req, res) => {
         tipo: item.tipo,
         copyright: item.copyright,
         marcaAgua: item.copyright,
+        comments_allowed: comments_allowed ?? true,
         texto_personalizado: item.copyright ? item.marca : null,
       });
     }
@@ -259,11 +259,18 @@ newPubli.get("/index", async (req, res) => {
       attributes: ["nombre"],
     });
 
-    publis.sort((a, b) => {
-      const scoreA = a.promedio * 0.7 + Math.log10(a.votos + 1) * 0.3;
-      const scoreB = b.promedio * 0.7 + Math.log10(b.votos + 1) * 0.3;
-      return scoreB - scoreA;
+    const puntaje = (p) => {
+      const prom = Number(p.promedio) || 0;
+      return (
+        ((p.votos * prom + 9) / (p.votos + 3)) * 0.7 +
+        Math.log10(p.votos + 1) * 0.3 +
+        Math.random() * 0.5
+      );
+    };
+    publis.forEach((p) => {
+      p.puntaje = puntaje(p);
     });
+    publis.sort((a, b) => b.puntaje - a.puntaje);
 
     res.render("index", {
       publicaciones: publis,
@@ -323,6 +330,8 @@ newPubli.get("/siguiendo", async (req, res) => {
 
 newPubli.get("/p/:id", async (req, res) => {
   try {
+    if (!/^\d+$/.test(req.params.id))
+      return res.status(404).send("No encontrado");
     const sesion = req.session?.usuario;
     const idUsuario = sesion?.id ?? null;
 
@@ -409,6 +418,16 @@ newPubli.post("/p/:id/borrar_publicacion", async (req, res) => {
         message: "No tenes los permisos para borrar esta publicacion.",
       });
     }
+    const denunciada = await DenunciaImagen.count({
+      include: [
+        { model: Imagen, where: { publicacionId: post.id }, required: true },
+      ],
+    });
+    if (denunciada > 0) {
+      return res
+        .status(403)
+        .json({ message: "Publicación denunciada: no se puede eliminar" });
+    }
 
     post.eliminada = true;
     await post.save();
@@ -466,7 +485,7 @@ newPubli.post("/p/:id/editar_publicacion", async (req, res) => {
     if (denunciada > 0) {
       return res
         .status(403)
-        .json({ error: "Publicación denunciada: no se puede modificar" });
+        .json({ message: "Publicación denunciada: no se puede modificar" });
     }
 
     post.title = title;
@@ -484,6 +503,8 @@ newPubli.post("/p/:id/editar_publicacion", async (req, res) => {
 });
 newPubli.get("/imagen/:id", async (req, res) => {
   try {
+    if (!/^\d+$/.test(req.params.id))
+      return res.status(404).send("No encontrado");
     const img = await Imagen.findByPk(req.params.id, {
       attributes: ["id", "url", "tipo", "publicacionId"],
     });
