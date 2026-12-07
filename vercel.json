@@ -1,27 +1,31 @@
+
 {
   "version": 2,
   "github": {
     "deploymentEnabled": {
-      "main": false
+      "main": true
     }
   },
-    "builds": [
-      {
-        "src": "app.js",
-        "use": "@vercel/node",
-        "config": {
-          "includeFiles": [
-            "views/**",
-            "public/**"
-          ]
-        }
+  "builds": [
+    {
+      "src": "app.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "views/**",
+          "public/**",
+          "node_modules/pg/**",
+          "node_modules/pg-hstore/**",
+          "node_modules/pg-pool/**",
+          "node_modules/pg-protocol/**"
+        ]
       }
-    ],
-    "routes": [
-      {
-        "src": "/(.*)",
-        "dest": "/app.js"
-      }
-    ]
-  }
-  
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/app.js"
+    }
+  ]
+}
