@@ -1,21 +1,24 @@
 import "dotenv/config";
 import { Sequelize } from "sequelize";
 
-const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
-  {
-    host: process.env.DB_HOST || "localhost",
-    port: process.env.DB_PORT || 5432,
-    dialect: "postgres",
-    logging: false,
-    dialectOptions:
-      process.env.DB_SSL === "true"
-        ? { ssl: { require: true, rejectUnauthorized: false } }
-        : {},
-  },
-);
+const { DATABASE_URL, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_SSL } = process.env;
+
+const opciones = {
+  dialect: "postgres",
+  logging: false,
+  dialectOptions:
+    DB_SSL === "true" || DATABASE_URL
+      ? { ssl: { require: true, rejectUnauthorized: false } }
+      : {},
+};
+
+const sequelize = DATABASE_URL
+  ? new Sequelize(DATABASE_URL, opciones)
+  : new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
+      ...opciones,
+      host: DB_HOST || "localhost",
+      port: DB_PORT || 5432,
+    });
 
 try {
   await sequelize.authenticate();
