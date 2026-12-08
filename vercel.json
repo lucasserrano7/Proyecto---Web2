@@ -13,11 +13,7 @@
       "config": {
         "includeFiles": [
           "views/**",
-          "public/**",
-          "node_modules/pg/**",
-          "node_modules/pg-hstore/**",
-          "node_modules/pg-pool/**",
-          "node_modules/pg-protocol/**"
+          "public/**"
         ]
       }
     }
