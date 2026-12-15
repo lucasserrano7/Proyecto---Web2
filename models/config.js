@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { Sequelize } from "sequelize";
+import pg from "pg";
 
 const { DATABASE_URL, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_SSL } = process.env;
 
@@ -10,6 +11,7 @@ const opciones = {
     DB_SSL === "true" || DATABASE_URL
       ? { ssl: { require: true, rejectUnauthorized: false } }
       : {},
+      
 };
 
 const sequelize = DATABASE_URL
@@ -18,6 +20,7 @@ const sequelize = DATABASE_URL
       ...opciones,
       host: DB_HOST || "localhost",
       port: DB_PORT || 5432,
+      dialectModule: pg,
     });
 
 try {
