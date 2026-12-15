@@ -37,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     contenedorLista.innerHTML = `
       <div class="py-8 text-center text-gray-400 flex flex-col items-center gap-2">
-        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-600"></i>
         <span class="text-xs font-semibold">Cargando tus colecciones...</span>
       </div>
     `;
@@ -45,15 +44,21 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.classList.add("flex");
 
     try {
-      const res = await fetch(`/colecciones/para-guardar/${publicacionActualId}`, {
-        credentials: "same-origin",
-      });
+      const res = await fetch(
+        `/colecciones/para-guardar/${publicacionActualId}`,
+        {
+          credentials: "same-origin",
+        },
+      );
       const data = await res.json();
 
       if (!res.ok || !data.success) {
         cerrarModal();
         if (window.mostrarAlerta) {
-          mostrarAlerta(data.message || "Iniciá sesión para guardar fotos.", "warning");
+          mostrarAlerta(
+            data.message || "Iniciá sesión para guardar fotos.",
+            "warning",
+          );
         }
         return;
       }
@@ -61,9 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (data.colecciones.length === 0) {
         contenedorLista.innerHTML = `
           <div class="py-6 text-center text-gray-500">
-            <i class="fa-solid fa-folder-open text-3xl mb-2 text-gray-400"></i>
-            <p class="text-xs font-bold text-gray-700">No tenés colecciones creadas</p>
-            <p class="text-[11px] text-gray-500 mt-0.5">Creá una para organizar tus fotos guardadas.</p>
+        
+            <p class="text-xs font-bold text-gray-700">No tenés ninguna colección</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">Creá una para organizar tus fotos guardadas</p>
           </div>
         `;
         return;
@@ -106,7 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-
   if (contenedorLista) {
     contenedorLista.addEventListener("click", async (e) => {
       const btnToggle = e.target.closest(".btn-toggle-col");
@@ -135,7 +139,8 @@ document.addEventListener("DOMContentLoaded", () => {
           const spanTexto = btnToggle.querySelector("span");
           const icono = btnToggle.querySelector("i");
 
-          const estaGuardado = data.guardada !== undefined ? data.guardada : data.agregado;
+          const estaGuardado =
+            data.guardada !== undefined ? data.guardada : data.agregado;
 
           if (estaGuardado) {
             btnToggle.className =
@@ -154,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (botonTarjetaActual) {
             const iconoTarjeta = botonTarjetaActual.querySelector("i");
             const algunaColeccionTieneLaFoto = Array.from(
-              contenedorLista.querySelectorAll(".btn-toggle-col")
+              contenedorLista.querySelectorAll(".btn-toggle-col"),
             ).some((b) => b.dataset.guardada === "true");
 
             if (iconoTarjeta) {

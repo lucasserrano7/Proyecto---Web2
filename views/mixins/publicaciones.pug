@@ -1,156 +1,154 @@
 mixin publicaciones(usuario)
-    main(class='mx-auto p-4')
-        if publicaciones && publicaciones.length > 0
-            div(class='flex flex-col gap-8 m-7')
-                each publis in publicaciones
-                    div(class='relative flex flex-col items-center mb-16 mt-9 mx-auto w-fit')
-                        div(class='bg-white/80 backdrop-blur-md rounded-3xl z-20 shadow-xl border border-white/60 flex overflow-hidden w-fit transition-all hover:shadow-2xl')
-                            div(class='w-16 shrink-0 flex flex-col items-center py-6 border-r border-gray-200/80 bg-white/40')
-                                if publis.Usuario && publis.Usuario.id
-                                    a(href=`/user/${publis.Usuario.id}` 
-                                    class="vertical-text text-center font-black text-gray-800 hover:text-blue-600 tracking-widest text-xs uppercase transition-colors" 
-                                    style="writing-mode: vertical-rl; transform: rotate(180deg);"
-                                ) @#{publis.Usuario.username}
-                                else 
-                                    p(class="vertical-text font-black text-gray-400 tracking-widest text-xs uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);") @USUARIO ELIMINADO
+  main(class='mx-auto p-4')
+    if publicaciones && publicaciones.length > 0
+      div(class='flex flex-col gap-8 m-7')
+        each publis in publicaciones
+          div(class='relative flex flex-col items-center mb-16 mt-9 mx-auto w-fit')
+            div(class='bg-white/80 backdrop-blur-md rounded-3xl z-20 shadow-xl border border-white/60 flex overflow-hidden w-fit transition-all hover:shadow-2xl')
+              div(class='w-16 shrink-0 flex flex-col items-center py-6 border-r border-gray-200/80 bg-white/40')
+                if publis.Usuario && publis.Usuario.id
+                  a(href=`/user/${publis.Usuario.id}` 
+                  class="vertical-text text-center font-black text-gray-800 hover:text-blue-600 tracking-widest text-xs uppercase transition-colors" 
+                  style="writing-mode: vertical-rl; transform: rotate(180deg);"
+                ) @#{publis.Usuario.username}
+                else 
+                  p(class="vertical-text font-black text-gray-400 tracking-widest text-xs uppercase" style="writing-mode: vertical-rl; transform: rotate(180deg);") @USUARIO ELIMINADO
 
-                            div(class=(publis.imagenes && publis.imagenes.length > 1 ? "overflow-hidden relative group w-[500px] h-[500px] bg-transparent shrink-0" : "relative shrink-0 flex items-center justify-center bg-white"))
-                                if publis.imagenes && publis.imagenes.length > 0
-                                    div(class="flex transition-transform duration-500 ease-in-out h-full" id=`slider-${publis.id}`)
-                                        each image in publis.imagenes
-                                            div(class=(publis.imagenes.length > 1 ? "min-w-full w-full h-full shrink-0 flex items-center justify-center bg-transparent" : "flex items-center justify-center bg-white") data-imgid=image.id data-promedio=(image.promedio || '0.0') data-votousuario=image.votoUsuario data-cantidadvaloraciones=(image.cantidadValoraciones || 0) data-comentariosabiertos=(image.comentariosAbiertos === false ? 'false' : 'true'))
-                                                img(
-                                                    src=image.src 
-                                                    class=(publis.imagenes.length > 1 ? "max-h-full max-w-full object-contain block select-none" : "max-h-[550px] w-auto max-w-[50vw] block select-none")
-                                                    alt=publis.title
-                                                )
-                                if publis.imagenes && publis.imagenes.length > 1
-                                    button(class="absolute left-3 top-1/2 -translate-y-1/2 bg-slate-900/40 hover:bg-slate-900/70 backdrop-blur-xs text-white w-9 h-9 flex items-center justify-center rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-all z-10 shadow-md" onclick=`cambiarFoto('${publis.id}', -1)`) 
-                                        i(class="fa-solid fa-chevron-left text-xs")
-                                    button(class="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-900/40 hover:bg-slate-900/70 backdrop-blur-xs text-white w-9 h-9 flex items-center justify-center rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-all z-10 shadow-md" onclick=`cambiarFoto('${publis.id}', 1)`)
-                                        i(class="fa-solid fa-chevron-right text-xs")
-                            div(class="shrink-0 w-80 p-6 flex flex-col justify-between bg-white/50 border-l border-white/40")
-                                div 
-                                    h3(class='font-black text-xl text-blue-950 tracking-tight leading-snug drop-shadow-xs')= publis.title
-                                    p(class="text-xs text-gray-600 mt-2 leading-relaxed")= publis.description
-                                    
-                                    if publis.Etiquetas && publis.Etiquetas.length > 0
-                                        div(class="flex flex-wrap gap-1.5 mt-2.5 ")
-                                        each tag in publis.Etiquetas
-                                            a(
-                                                href=`/explorar?modo=etiqueta&keyword=${tag.nombre}` 
-                                                class="mr-1 text-[11px] font-semibold text-black bg-blue-600/30 hover:bg-blue-600/60 px-2.5 py-0.5 rounded-full border border-blue-400/20 backdrop-blur-sm  inline-flex items-center gap-0.5"
-                                            )= `#${tag.nombre}`
+              div(class=(publis.imagenes && publis.imagenes.length > 1 ? "overflow-hidden relative group w-[500px] h-[500px] bg-transparent shrink-0" : "relative shrink-0 flex items-center justify-center bg-white"))
+                if publis.imagenes && publis.imagenes.length > 0
+                  div(class="flex transition-transform duration-500 ease-in-out h-full" id=`slider-${publis.id}`)
+                    each image in publis.imagenes
+                      div(class=(publis.imagenes.length > 1 ? "min-w-full w-full h-full shrink-0 flex items-center justify-center bg-transparent" : "flex items-center justify-center bg-white") data-imgid=image.id data-promedio=(image.promedio || '0.0') data-votousuario=image.votoUsuario data-cantidadvaloraciones=(image.cantidadValoraciones || 0) data-comentariosabiertos=(image.comentariosAbiertos === false ? 'false' : 'true'))
+                        img(
+                          src=image.src 
+                          class=(publis.imagenes.length > 1 ? "max-h-full max-w-full object-contain block select-none" : "max-h-[550px] w-auto max-w-[50vw] block select-none")
+                          alt=publis.title
+                        )
+                if publis.imagenes && publis.imagenes.length > 1
+                  button(class="absolute left-3 top-1/2 -translate-y-1/2 bg-slate-900/40 hover:bg-slate-900/70 backdrop-blur-xs text-white w-9 h-9 flex items-center justify-center rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-all z-10 shadow-md" onclick=`cambiarFoto('${publis.id}', -1)`) 
+                    i(class="fa-solid fa-chevron-left text-xs")
+                  button(class="absolute right-3 top-1/2 -translate-y-1/2 bg-slate-900/40 hover:bg-slate-900/70 backdrop-blur-xs text-white w-9 h-9 flex items-center justify-center rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-all z-10 shadow-md" onclick=`cambiarFoto('${publis.id}', 1)`)
+                    i(class="fa-solid fa-chevron-right text-xs")
+              div(class="shrink-0 w-80 p-6 flex flex-col justify-between bg-white/50 border-l border-white/40")
+                div 
+                  h3(class='font-black text-xl text-blue-950 tracking-tight leading-snug drop-shadow-xs')= publis.title
+                  p(class="text-xs text-gray-600 mt-2 leading-relaxed")= publis.description
 
-                                if publis.imagenes && publis.imagenes.length > 0
-                                    p(class='text-xs font-black text-blue-950 uppercase tracking-wider mt-4 mb-2 flex items-center gap-1.5')
-                                        | Comentarios
+                  if publis.Etiquetas && publis.Etiquetas.length > 0
+                    div(class="flex flex-wrap gap-1.5 mt-2.5 ")
+                    each tag in publis.Etiquetas
+                      a(
+                        href=`/explorar?modo=etiqueta&keyword=${tag.nombre}` 
+                        class="mr-1 text-[11px] font-semibold text-black bg-blue-600/30 hover:bg-blue-600/60 px-2.5 py-0.5 rounded-full border border-blue-400/20 backdrop-blur-sm  inline-flex items-center gap-0.5"
+                      )= `#${tag.nombre}`
 
-                                    div(class='max-h-60 overflow-y-auto space-y-2 mb-3 pr-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-blue-400' id=`contenedor-comentarios-${publis.id}`)
-                                        if publis.imagenes && publis.imagenes.length > 0
-                                            each image, index in publis.imagenes
-                                                div(id=`lista-comentarios-${image.id}` class=(index === 0 ? 'block space-y-2' : 'hidden space-y-2'))
-                                                    if image.comentariosAbiertos === false
-                                                        p(class='text-xs font-bold text-gray-500 uppercase tracking-wider text-center pt-1') Comentarios cerrados
-                                                    if image.comentarios && image.comentarios.length > 0
-                                                        each comentario in image.comentarios
-                                                            div(class='p-2.5 bg-white/70 backdrop-blur-xs border border-white/80 rounded-xl shadow-xs flex justify-between items-start gap-2 hover:bg-white/90 transition-all' id=`comentario-${comentario.id}`)
-                                                                div(class='flex-1')
-                                                                    if comentario.Usuario
-                                                                        p(class='text-blue-600 font-bold text-xs') @#{comentario.Usuario.username}
-                                                                    else
-                                                                        p(class='text-gray-400 italic text-xs') Usuario eliminado
-                                                                    span(class='text-xs text-gray-800 font-medium wrap-break-words leading-relaxed')= comentario.texto
-                                                                
-                                                                if usuario && comentario.UsuarioId !== usuario.id
-                                                                    button(type="button" class="btn-denunciar-comentario text-gray-400 hover:text-red-500 transition-colors p-1 cursor-pointer" data-id=comentario.id title="Denunciar comentario")
-                                                                        i(class="fa-regular fa-flag text-xs")
-                                                    else
-                                                        if image.comentariosAbiertos !== false
-                                                            div(class="p-4 rounded-xl  text-center")
-                                                                p(class='text-xs font-bold text-gray-600 sin-comentarios uppercase tracking-wider') Sin comentarios
-                                                                p(class='text-xs text-gray-500 mt-0.5') Podes ser el primero...
-                                    
-                                    form.form_comentario(id=`form-comentarios-${publis.id}` class=(publis.imagenes[0].comentariosAbiertos === false ? 'hidden' : 'flex items-center gap-2'))
-                                        if publis.imagenes && publis.imagenes.length > 0
-                                            input(type="hidden", name="ImagenId" value=publis.imagenes[0].id id=`input-img-${publis.id}`)
-                                        else
-                                            input(type="hidden", name="ImagenId" value="" id=`input-img-${publis.id}`)
-                                        input(type="text" placeholder='Escribí un comentario...' name="texto" required autocomplete="off" class='flex-1 border bg-white/80 rounded-xl px-3 py-2 text-xs font-medium text-gray-800 border-gray-200/80 shadow-inner outline-none focus:border-blue-500 focus:bg-white transition-all')
-                                        button(type='submit' class='w-9 h-9 bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-md flex items-center justify-center cursor-pointer transition-all active:scale-95 shrink-0') 
-                                            i(class="fa-solid fa-arrow-up text-xs")
-                                    if usuario && publis.Usuario && publis.Usuario.id === usuario.id
-                                        button(type="button" id=`btn-cerrar-com-${publis.id}` data-publi-id=publis.id class=('btn-cerrar-comentarios text-[11px] font-bold text-red-600 hover:text-red-700 underline cursor-pointer mb-2 ' + (publis.imagenes[0].comentariosAbiertos === false ? 'hidden' : '')) ) Cerrar comentarios de esta imagen
+                if publis.imagenes && publis.imagenes.length > 0
+                  p(class='text-xs font-black text-blue-950 uppercase tracking-wider mt-4 mb-2 flex items-center gap-1.5')
+                    | Comentarios
 
-                                div(class="flex flex-col mt-4 pt-4 border-t border-gray-200/60")
-                                    - const esAutor = usuario && publis.Usuario && publis.Usuario.id === usuario.id
-                                    div(class="flex items-center justify-between gap-3")
-                                        if !usuario
-                                            a(href="/login" class="flex-1 text-center bg-blue-600/80 hover:bg-blue-700 text-white font-black text-xs py-2 px-3 rounded-xl shadow-md transition-all uppercase tracking-wider") Iniciá sesión para interactuar
-                                        else if esAutor
-                                        else
-                                            button(type="button" class='btn-me-interesa flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-2 px-3 rounded-xl shadow-md transition-all active:scale-95 uppercase tracking-wider cursor-pointer' data-publi-id=publis.id) Me interesa
-                                            div(class="flex items-center gap-3 text-lg")
-                                                button(type="button" class="btn-guardar-coleccion text-blue-500 hover:text-blue-600 transition-transform active:scale-90 cursor-pointer p-1.5" data-publi-id=publis.id title="Guardar en colección")
-                                                    i(class="fa-regular fa-bookmark text-base")
-                                                button(type="button" class="btn-denunciar-publi text-gray-400 hover:text-red-500 transition-colors cursor-pointer p-1.5" data-publi-id=publis.id title="Denunciar publicación")
-                                                    i(class="fa-regular fa-flag text-base")
+                  div(class='max-h-60 overflow-y-auto space-y-2 mb-3 pr-1 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-blue-400' id=`contenedor-comentarios-${publis.id}`)
+                    if publis.imagenes && publis.imagenes.length > 0
+                      each image, index in publis.imagenes
+                        div(id=`lista-comentarios-${image.id}` class=(index === 0 ? 'block space-y-2' : 'hidden space-y-2'))
+                          if image.comentariosAbiertos === false
+                            p(class='text-xs font-bold text-gray-500 uppercase tracking-wider text-center pt-1') Comentarios cerrados
+                          if image.comentarios && image.comentarios.length > 0
+                            each comentario in image.comentarios
+                              div(class='p-2.5 bg-white/70 backdrop-blur-xs border border-white/80 rounded-xl shadow-xs flex justify-between items-start gap-2 hover:bg-white/90 transition-all' id=`comentario-${comentario.id}`)
+                                div(class='flex-1')
+                                  if comentario.Usuario
+                                    p(class='text-blue-600 font-bold text-xs') @#{comentario.Usuario.username}
+                                  else
+                                    p(class='text-gray-400 italic text-xs') Usuario eliminado
+                                  span(class='text-xs text-gray-800 font-medium wrap-break-words leading-relaxed')= comentario.texto
 
-                        if publis.imagenes && publis.imagenes.length > 0
-                            div(class="bg-transparent backdrop-blur-md p-3 pt-7 -mt-5 rounded-b-2xl shadow-lg w-max px-6 text-center border border-white/60 relative z-10 transition-all hover:translate-y-0.5 hover:shadow-xl")
-                                div.valoracion(id="caja-estrellas-"+publis.id class="flex items-center justify-center gap-1.5" data-id=publis.imagenes[0].id data-elegido="0")
-                                    each num in [1, 2, 3, 4, 5]
-                                        if num <= (publis.imagenes[0].votoUsuario || Math.round(publis.imagenes[0].promedio || 0))
-                                            i.fa-solid.fa-star(class="text-amber-400 cursor-pointer text-base transition-transform hover:scale-110" data-valor=num onclick=`enviarValoracion('${publis.imagenes[0].id}',${num}, '${publis.id}')`) 
-                                        else    
-                                            i.fa-regular.fa-star(class="text-amber-400 cursor-pointer text-base transition-transform hover:scale-110" data-valor=num onclick=`enviarValoracion('${publis.imagenes[0].id}', ${num}, '${publis.id}')`)    
+                                if usuario && comentario.UsuarioId !== usuario.id
+                                  button(type="button" class="btn-denunciar-comentario text-gray-400 hover:text-red-500 transition-colors p-1 cursor-pointer" data-id=comentario.id title="Denunciar comentario")
+                                    i(class="fa-regular fa-flag text-xs")
+                          else
+                            if image.comentariosAbiertos !== false
+                              div(class="p-4 rounded-xl  text-center")
+                                p(class='text-xs font-bold text-gray-600 sin-comentarios uppercase tracking-wider') Sin comentarios
+                                p(class='text-xs text-gray-500 mt-0.5') Podes ser el primero...
 
-                                    span(id="promedio-"+publis.imagenes[0].id class="text-xl font-black text-white ml-2 bg-transparent  py-0.5 promedio-span") #{publis.imagenes[0].promedio || '0.0'}
-                                    span(id="cantidad-val-"+publis.imagenes[0].id class="text-xs font-semibold text-white/70 ml-1 cantidad-val-span") (#{publis.imagenes[0].cantidadValoraciones || 0} votos)
+                  form.form_comentario(id=`form-comentarios-${publis.id}` class=(publis.imagenes[0].comentariosAbiertos === false ? 'hidden' : 'flex items-center gap-2'))
+                    if publis.imagenes && publis.imagenes.length > 0
+                      input(type="hidden", name="ImagenId" value=publis.imagenes[0].id id=`input-img-${publis.id}`)
+                    else
+                      input(type="hidden", name="ImagenId" value="" id=`input-img-${publis.id}`)
+                    input(type="text" placeholder='Escribí un comentario...' name="texto" required autocomplete="off" class='flex-1 border bg-white/80 rounded-xl px-3 py-2 text-xs font-medium text-gray-800 border-gray-200/80 shadow-inner outline-none focus:border-blue-500 focus:bg-white transition-all')
+                    button(type='submit' class='w-9 h-9 bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-md flex items-center justify-center cursor-pointer transition-all active:scale-95 shrink-0') 
+                      i(class="fa-solid fa-arrow-up text-xs")
+                  if usuario && publis.Usuario && publis.Usuario.id === usuario.id
+                    button(type="button" id=`btn-cerrar-com-${publis.id}` data-publi-id=publis.id class=('btn-cerrar-comentarios text-[11px] font-bold text-red-600 hover:text-red-700 underline cursor-pointer mb-2 ' + (publis.imagenes[0].comentariosAbiertos === false ? 'hidden' : '')) ) Cerrar comentarios de esta imagen
 
-        div#modal-denuncia-comentario(class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4")
-            div(class="bg-white/95 backdrop-blur-md border border-white/70 p-6 rounded-3xl max-w-md w-full shadow-2xl")
-                h4(class="text-lg font-black text-blue-950 mb-4 flex items-center gap-2")
-                    i(class="fa-solid fa-shield-halved text-red-600")
-                    | Denunciar Comentario
-                form#form-denunciar-comentario(class="flex flex-col gap-4")
-                    input#input-denuncia-comentario-id(type="hidden")
-                    div
-                        label(class="block text-xs font-black text-gray-700 uppercase tracking-wider mb-1.5") Motivo de la denuncia:
-                        select#select-motivo-denuncia(required class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-800 outline-none focus:border-blue-500 shadow-xs")
-                            option(value="") Seleccioná un motivo
-                            option(value="Lenguaje ofensivo") Lenguaje ofensivo
-                            option(value="Spam") Spam o publicidad
-                            option(value="Acoso") Acoso o intimidación
-                            option(value="Contenido inapropiado") Contenido inapropiado
-                            option(value="Otro") Otro
-                    div
-                        label(class="block text-xs font-black text-gray-700 uppercase tracking-wider mb-1.5") Justificación adicional (opcional):
-                        textarea#textarea-desc-denuncia(class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-medium text-gray-800 outline-none focus:border-blue-500 h-20 shadow-xs resize-none" placeholder="Explicá brevemente el motivo...")
-                    div(class="flex justify-end gap-2 mt-2")
-                        button#btn-cancelar-modal-comentario(type="button" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer") Cancelar
-                        button(type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer") Enviar denuncia
+                div(class="flex flex-col mt-4 pt-4 border-t border-gray-200/60")
+                  - const esAutor = usuario && publis.Usuario && publis.Usuario.id === usuario.id
+                  div(class="flex items-center justify-between gap-3")
+                    if !usuario
+                      a(href="/login" class="flex-1 text-center bg-blue-600/80 hover:bg-blue-700 text-white font-black text-xs py-2 px-3 rounded-xl shadow-md transition-all uppercase tracking-wider") Iniciá sesión para interactuar
+                    else if esAutor
+                    else
+                      button(type="button" class='btn-me-interesa flex-1 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-2 px-3 rounded-xl shadow-md transition-all active:scale-95 uppercase tracking-wider cursor-pointer' data-publi-id=publis.id) Me interesa
+                      div(class="flex items-center gap-3 text-lg")
+                        button(type="button" class="btn-guardar-coleccion text-blue-500 hover:text-blue-600 transition-transform active:scale-90 cursor-pointer p-1.5" data-publi-id=publis.id title="Guardar en colección")
+                          i(class="fa-regular fa-bookmark text-base")
+                        button(type="button" class="btn-denunciar-publi text-gray-400 hover:text-red-500 transition-colors cursor-pointer p-1.5" data-publi-id=publis.id title="Denunciar publicación")
+                          i(class="fa-regular fa-flag text-base")
 
-      
-        div#modal-denuncia-publi(class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4")
-            div(class="bg-white/95 backdrop-blur-md border border-white/70 p-6 rounded-3xl max-w-md w-full shadow-2xl")
-                h4(class="text-lg font-black text-blue-950 mb-4 flex items-center gap-2")
-                    i(class="fa-solid fa-shield-halved text-red-600")
-                    | Denunciar Publicación
-                form#form-denunciar-publi(class="flex flex-col gap-4")
-                    input#input-denuncia-publi-id(type="hidden")
-                    div
-                        label(class="block text-xs font-black text-gray-700 uppercase tracking-wider mb-1.5") Motivo de la denuncia:
-                        select#select-motivo-denuncia-publi(required class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-800 outline-none focus:border-blue-500 shadow-xs")
-                            option(value="") Seleccioná un motivo
-                            option(value="Contenido ofensivo") Contenido ofensivo
-                            option(value="Spam") Spam o publicidad
-                            option(value="Derechos de autor") Violación de derechos de autor
-                            option(value="Contenido inapropiado") Contenido inapropiado
-                            option(value="Otro") Otro
-                    div
-                        label(class="block text-xs font-black text-gray-700 uppercase tracking-wider mb-1.5") Descripción de la denuncia:
-                        textarea#textarea-desc-denuncia-publi(required class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-medium text-gray-800 outline-none focus:border-blue-500 h-20 shadow-xs resize-none" placeholder="Describí el motivo de la denuncia...")
-                    div(class="flex justify-end gap-2 mt-2")
-                        button#btn-cancelar-modal-publi(type="button" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer") Cancelar
-                        button(type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer") Enviar denuncia
+            if publis.imagenes && publis.imagenes.length > 0
+              div(class="bg-transparent backdrop-blur-md p-3 pt-7 -mt-5 rounded-b-2xl shadow-lg w-max px-6 text-center border border-white/60 relative z-10 transition-all hover:translate-y-0.5 hover:shadow-xl")
+                div.valoracion(id="caja-estrellas-"+publis.id class="flex items-center justify-center gap-1.5" data-id=publis.imagenes[0].id data-elegido="0")
+                  each num in [1, 2, 3, 4, 5]
+                    if num <= (publis.imagenes[0].votoUsuario || Math.round(publis.imagenes[0].promedio || 0))
+                      i.fa-solid.fa-star(class="text-amber-400 cursor-pointer text-base transition-transform hover:scale-110" data-valor=num onclick=`enviarValoracion('${publis.imagenes[0].id}',${num}, '${publis.id}')`) 
+                    else    
+                      i.fa-regular.fa-star(class="text-amber-400 cursor-pointer text-base transition-transform hover:scale-110" data-valor=num onclick=`enviarValoracion('${publis.imagenes[0].id}', ${num}, '${publis.id}')`)    
+
+                  span(id="promedio-"+publis.imagenes[0].id class="text-xl font-black text-white ml-2 bg-transparent  py-0.5 promedio-span") #{publis.imagenes[0].promedio || '0.0'}
+                  span(id="cantidad-val-"+publis.imagenes[0].id class="text-xs font-semibold text-white/70 ml-1 cantidad-val-span") (#{publis.imagenes[0].cantidadValoraciones || 0} votos)
+
+    div#modal-denuncia-comentario(class="fixed inset-0 backdrop-blur-md z-50 flex items-center justify-center p-4 bg-slate-950/70 hidden transition-all duration-300")
+      div(class="relative w-full max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl p-6 max-h-[92vh] overflow-y-auto text-white")
+        h4(class="text-lg font-black text-blue-600 mb-4 flex items-center gap-2")
+          | Denunciar Comentario
+        form#form-denunciar-comentario(class="flex flex-col gap-4")
+          input#input-denuncia-comentario-id(type="hidden")
+          div
+            label(class="block text-xs text-white tracking-wider mb-1.5") Motivo de la denuncia:
+            select#select-motivo-denuncia(required class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-800 outline-none focus:border-blue-500 shadow-xs")
+              option(value="") Seleccioná un motivo
+              option(value="Lenguaje ofensivo") Lenguaje ofensivo
+              option(value="Spam") Spam o publicidad
+              option(value="Acoso") Acoso o intimidación
+              option(value="Contenido inapropiado") Contenido inapropiado
+              option(value="Otro") Otro
+          div
+            label(class="block text-xs text-white tracking-wider mb-1.5") Justificación adicional (opcional):
+            textarea#textarea-desc-denuncia(class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-medium text-black outline-none focus:border-blue-500 h-20 shadow-xs resize-none" placeholder="Explicá brevemente el motivo...")
+          div(class="flex justify-end gap-2 mt-2")
+            button#btn-cancelar-modal-comentario(type="button" class="px-4 py-2 hover:font-bold text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer") Cancelar
+            button(type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer") Enviar denuncia
+
+
+    div#modal-denuncia-publi(class="fixed inset-0 backdrop-blur-md z-50 flex items-center justify-center p-4 bg-slate-950/70 hidden transition-all duration-300")
+        div(class="relative w-full max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl p-6 max-h-[92vh] overflow-y-auto text-white")
+          h4(class="text-lg font-black text-blue-600 mb-4 flex items-center gap-2")
+            | Denunciar Publicación
+          form#form-denunciar-publi(class="flex flex-col gap-4")
+            input#input-denuncia-publi-id(type="hidden")
+            div
+              label(class="block text-xs text-white tracking-wider mb-1.5") Motivo de la denuncia:
+              select#select-motivo-denuncia-publi(required class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-800 outline-none focus:border-blue-500 shadow-xs")
+                option(value="") Seleccioná un motivo
+                option(value="Contenido ofensivo") Contenido ofensivo
+                option(value="Spam") Spam o publicidad
+                option(value="Derechos de autor") Violación de derechos de autor
+                option(value="Contenido inapropiado") Contenido inapropiado
+                option(value="Otro") Otro
+            div
+              label(class="block text-xs text-white tracking-wider mb-1.5") Justificación adicional (opcional):
+              textarea#textarea-desc-denuncia-publi(class="w-full p-2.5 rounded-xl bg-white border border-gray-200 text-xs font-medium text-black outline-none focus:border-blue-500 h-20 shadow-xs resize-none" placeholder="Explicá brevemente el motivo...")
+            div(class="flex justify-end gap-2 mt-2")
+              button#btn-cancelar-modal-publi(type="button" class="px-4 py-2 hover:font-bold text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer") Cancelar
+              button(type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer") Enviar denuncia

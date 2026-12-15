@@ -1,26 +1,27 @@
 extends layout
 
 block contenido
-  div(style="max-width: 800px; margin: 40px auto; padding: 20px; background: rgba(255,255,255,0.9); border-radius: 12px; color: #333;")
-    h1(style="font-size: 24px; font-weight: bold; margin-bottom: 20px;") Mis Conversaciones (Me interesa)
+  div(class="max-w-3xl mx-auto my-10 px-5")
+    h1(class="text-2xl font-bold mb-5 text-white") Mis Mensajes
 
     if conversaciones && conversaciones.length > 0
-      div(style="display: flex; flex-direction: column; gap: 15px;")
+      div(class="flex flex-col gap-4")
         each c in conversaciones
-          div(style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;")
-            div(style="display: flex; align-items: center; gap: 15px;")
+          div(class="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl flex items-center justify-between gap-4 text-white shadow-lg transition-all hover:bg-white/15")
+            div(class="flex items-center gap-4 min-w-0")
               if c.publicacion && c.publicacion.miniatura
-                img(src=c.publicacion.miniatura alt="Foto" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;")
-              div
-                p(style="margin: 0; font-weight: bold;")
+                img(src=c.publicacion.miniatura alt="Foto" class="w-15 h-15 object-cover rounded-xl shrink-0 border border-white/20")
+              div(class="min-w-0")
+                p(class="m-0 font-bold text-sm text-white truncate")
                   | Publicación: 
-                  a(href=`/p/${c.publicacion.id}` style="color: #2563eb;")= c.publicacion.title
-                p(style="margin: 4px 0; font-size: 14px;")
+                  a(href=`/p/${c.publicacion.id}` class="text-blue-400 hover:text-blue-300 hover:underline")= c.publicacion.title
+                p(class="my-1 text-sm text-white/90")
                   | Con: 
-                  a(href=`/user/${c.otroUsuario.id}` style="color: #2563eb; font-weight: 600;") @#{c.otroUsuario.username}
-                  span(style="margin-left: 8px; font-size: 12px; color: #666;") (#{c.rol})
+                  a(href=`/user/${c.otroUsuario.id}` class="text-blue-400 hover:text-blue-300 font-semibold hover:underline") @#{c.otroUsuario.username}
+                  span(class="ml-2 text-xs text-white/60") (#{c.rol})
 
-            div
-              a(href=`/me-interesa/chat/${c.id}` style="background: #2563eb; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 14px;") Ir al Chat
+            div(class="shrink-0")
+              a(href=`/me-interesa/chat/${c.id}` class="inline-block bg-blue-600 hover:bg-blue-500 text-white font-semibold px-4 py-2 rounded-xl text-sm transition-all active:scale-95 shadow-md") Ir al Chat
     else
-      p(style="color: #666; font-style: italic;") No tenés ninguna conversación de "Me interesa" todavía.
+      div(class="text-center mt-10 bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-6 mb-3")
+        p(class="text-white/90 text-sm") No tenés ningun chat de "Me interesa" todavía.

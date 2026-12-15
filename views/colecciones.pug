@@ -11,11 +11,9 @@ block contenido
     div(class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl p-6 shadow-lg text-white")
       div
         h1(class="text-3xl font-black tracking-tight drop-shadow-sm") Mis Colecciones
-        p(class="text-xs text-white/70 font-medium mt-1") Agrupá y ordená tus fotos favoritas.
       
       button#btn-abrir-modal-coleccion(type="button" class="bg-blue-600/50 hover:bg-blue-700/90 text-white font-bold text-xs uppercase tracking-wider py-3 px-5 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-2 cursor-pointer")
         i(class="fa-solid fa-plus text-sm")
-        | Crear
 
     if colecciones && colecciones.length > 0
       div(class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6")
@@ -48,9 +46,8 @@ block contenido
                 i(class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1")
     else
       div(class="bg-white/10 backdrop-blur-md rounded-3xl border border-white/30 p-12 text-center max-w-md mx-auto shadow-xl text-white")
-        i(class="fa-solid fa-folder-open text-4xl mb-3 text-white/60")
         h3(class="text-lg font-bold mb-1") No tenés colecciones todavía
-        p(class="text-xs text-white/70 mb-4") Creá una para empezar a guardar tus fotos.
+        p(class="text-xs text-white/70 mb-4") Creá una para guardar tus fotos
         button(type="button" onclick="document.getElementById('btn-abrir-modal-coleccion').click()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-5 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer")
           | Crear Colección
 
