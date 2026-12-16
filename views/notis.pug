@@ -21,7 +21,7 @@ block contenido
         if !noti.leida
           button(type="button" data-id=noti.id class="btn-leer shrink-0 bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-xl cursor-pointer transition-all") Marcar como leída
     else
-      p(class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center") No tenés notificaciones.
+      p(class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center") No tenés notificaciones
   script.
     document.querySelectorAll('.btn-leer').forEach((btn) => {
         btn.addEventListener('click', async () => {

@@ -1,5 +1,7 @@
 import bcrypt from "bcrypt";
 import Jimp from "jimp";
+import path from "path";
+import sharp from "sharp";
 import { Usuario } from "./models/usuario.js";
 import { publicacion } from "./models/publicacion.js";
 import { Imagen } from "./models/Imagen.js";
@@ -15,20 +17,32 @@ import Seguidores from "./models/seguidor.js";
 
 const CLAVE = "Fotaza123!";
 
-async function foto(color1, color2, texto) {
-  const img = new Jimp(640, 420, color1);
-  img.scan(0, 0, 640, 420, function (x, y, idx) {
-    const t = y / 420;
-    const c1 = Jimp.intToRGBA(color1);
-    const c2 = Jimp.intToRGBA(color2);
-    this.bitmap.data[idx] = c1.r + (c2.r - c1.r) * t;
-    this.bitmap.data[idx + 1] = c1.g + (c2.g - c1.g) * t;
-    this.bitmap.data[idx + 2] = c1.b + (c2.b - c1.b) * t;
-    this.bitmap.data[idx + 3] = 255;
-  });
-  const fuente = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE);
-  img.print(fuente, 20, 360, texto);
-  return await img.quality(70).getBufferAsync(Jimp.MIME_JPEG);
+async function foto(archivo) {
+  return await sharp(path.join("seed-assets", archivo))
+    .rotate()
+    .resize({ width: 1000, withoutEnlargement: true })
+    .jpeg({ quality: 75 })
+    .toBuffer();
+}
+
+async function ponerMarcaAgua(buffer, texto) {
+  const imagen = await Jimp.read(buffer);
+  const { width, height } = imagen.bitmap;
+  const fuente = await Jimp.loadFont(Jimp.FONT_SANS_128_WHITE);
+  const anchoTexto = Jimp.measureText(fuente, texto);
+  const altoTexto = Jimp.measureTextHeight(fuente, texto, anchoTexto + 20);
+  const capa = new Jimp(anchoTexto + 40, altoTexto + 40, 0x00000000);
+  capa.print(fuente, 20, 20, texto);
+  capa.color([{ apply: "darken", params: [12] }]);
+  capa.opacity(0.4);
+  capa.resize(Math.min(width * 0.75, height * 1.3), Jimp.AUTO);
+  capa.rotate(30);
+  imagen.composite(
+    capa,
+    Math.round((width - capa.bitmap.width) / 2),
+    Math.round((height - capa.bitmap.height) / 2),
+  );
+  return await imagen.getBufferAsync(Jimp.MIME_JPEG);
 }
 
 async function crearPubli({ autor, title, description, tags, fotos, comentarios = true }) {
@@ -39,11 +53,15 @@ async function crearPubli({ autor, title, description, tags, fotos, comentarios 
     UsuarioId: autor.id,
   });
   const imagenes = [];
-  for (const f of fotos) {
+    for (const f of fotos) {
+    let buffer = await foto(f.archivo);
+    if (f.copyright) {
+      buffer = await ponerMarcaAgua(buffer, f.marca || `@${autor.username}`);
+    }
     imagenes.push(
       await Imagen.create({
         publicacionId: p.id,
-        url: await foto(f.c1, f.c2, f.texto || title),
+        url: buffer,
         tipo: "image/jpeg",
         copyright: !!f.copyright,
         marcaAgua: !!f.copyright,
@@ -61,7 +79,6 @@ async function crearPubli({ autor, title, description, tags, fotos, comentarios 
 }
 
 async function valorar(imagen, votos) {
-  // votos = [[usuario, puntaje], ...]
   for (const [u, puntaje] of votos) {
     await Valoracion.create({ puntaje, UsuarioId: u.id, ImagenId: imagen.id });
   }
@@ -96,49 +113,49 @@ const paisaje = await crearPubli({
   description: "Foto tomada con teleobjetivo al final del día.",
   tags: ["paisaje", "atardecer", "montaña"],
   fotos: [
-    { c1: 0xff7e5fff, c2: 0x2b1055ff, texto: "Atardecer 1" },
-    { c1: 0xfeb47bff, c2: 0x3a1c71ff, texto: "Atardecer 2" },
+    { archivo: "atardecer1.jpg", texto: "Atardecer 1" },
+    { archivo: "atardecer2.jfif", texto: "Atardecer 2" },
   ],
 });
 const retrato = await crearPubli({
   autor, title: "Retrato en estudio",
   description: "Sesión con luz natural. Foto protegida.",
   tags: ["retrato", "estudio"],
-  fotos: [{ c1: 0x606c88ff, c2: 0x3f4c6bff, texto: "Retrato", copyright: true, marca: "@autor" }],
+  fotos: [{ archivo: "retrato.webp", texto: "Retrato", copyright: true, marca: "@autor" }],
 });
 const mar = await crearPubli({
   autor: ana, title: "Mar en calma",
   description: "Larga exposición en la costa.",
   tags: ["mar", "paisaje"],
-  fotos: [{ c1: 0x2193b0ff, c2: 0x6dd5edff, texto: "Mar" }],
+  fotos: [{ archivo: "mar.jpg", texto: "Mar" }],
 });
 const ciudad = await crearPubli({
   autor: beto, title: "Ciudad de noche",
   description: "Luces de la avenida principal.",
   tags: ["ciudad", "noche"],
   fotos: [
-    { c1: 0x141e30ff, c2: 0x243b55ff, texto: "Ciudad 1" },
-    { c1: 0x0f2027ff, c2: 0x2c5364ff, texto: "Ciudad 2" },
+    { archivo: "ciudad1.avif", texto: "Ciudad 1" },
+    { archivo: "ciudad2.jpg", texto: "Ciudad 2" },
   ],
 });
 const flores = await crearPubli({
   autor: carla, title: "Flores de primavera",
   description: "Macro de flores del jardín.",
   tags: ["naturaleza", "flores"],
-  fotos: [{ c1: 0xf093fbff, c2: 0xf5576cff, texto: "Flores" }],
+  fotos: [{ archivo: "flores.jpg", texto: "Flores" }],
   comentarios: false,
 });
 const polemica = await crearPubli({
   autor: dario, title: "Foto polémica",
   description: "Publicación con varias denuncias para probar al validador.",
   tags: ["prueba"],
-  fotos: [{ c1: 0x434343ff, c2: 0x000000ff, texto: "Denunciada" }],
+  fotos: [{ archivo: "polemica.jfif", texto: "Denunciada" }],
 });
 const dudosa = await crearPubli({
   autor: carla, title: "Publicación dudosa",
   description: "Tiene solo 2 denuncias.",
   tags: ["prueba"],
-  fotos: [{ c1: 0x7f7fd5ff, c2: 0x86a8e7ff, texto: "Dudosa" }],
+  fotos: [{ archivo: "dudosa.jpg", texto: "Dudosa" }],
 });
 
 // ---------- Valoracione ----------

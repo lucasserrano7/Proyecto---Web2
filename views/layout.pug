@@ -6,6 +6,9 @@ html(lang='es')
     script(src="https://kit.fontawesome.com/65094b592d.js" crossorigin="anonymous")
     script(src="/main.js" defer) 
     script(src="/guardarColeccion.js" defer)
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet")
     link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_circle_up")
     link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=visibility")
     link(rel="stylesheet" href="/css/styles.css")
@@ -39,6 +42,7 @@ html(lang='es')
             p(class="text-xs text-white/80 mt-0.5") Elegí en qué álbum querés guardar esta foto
           button#btn-cerrar-modal-guardar(type="button" class="text-white/70 hover:text-white text-lg cursor-pointer p-1 transition-colors")
             i(class="fa-solid fa-xmark")
+
 
         div#lista-colecciones-guardar(class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1 my-2")
   

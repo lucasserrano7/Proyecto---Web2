@@ -95,6 +95,7 @@ nuevoDiv.appendChild(cont);
         console.error("Error al enviar comentario:", error);
         mostrarAlerta("Error de conexión al enviar el comentario.", "error");
       }
+    });
   });
 
   const modalDenuncia = document.getElementById("modal-denuncia-comentario");
@@ -539,5 +540,3 @@ document.addEventListener("click", async (e) => {
     mostrarAlerta("Error de conexión.", "error");
   }
 });
-});
-
